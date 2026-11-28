@@ -1,0 +1,120 @@
+@media (width >= 600px){.mobile-lead,.mobile-message-link,.mobile-summary,.mobile-offer-description,.mobile-included{display:none!important}}
+/* Strictement sous 600 px : aucun changement de rendu desktop. */
+@media (width < 600px){
+ .top .wrap{height:58px;padding-inline:16px;gap:10px}
+ .top .brand>svg{width:116.54px;height:29px}
+ .top .cbtn{min-height:44px;padding-inline:12px;font-size:14px}
+ #accueil .hero-text{padding:26px 20px 22px}
+ #accueil.radar-hero-v6 .hero-text h1{font-size:34px;max-width:16ch;line-height:1.05!important;margin:0 0 13px}
+ #accueil .desktop-lead{display:none}
+ #accueil .mobile-lead{display:inline}
+ #accueil.radar-hero-v6 .hero-text .lead{font-size:16px;line-height:1.45;margin-bottom:17px}
+ #accueil .hero-text .offer{flex-wrap:nowrap;gap:10px;align-items:baseline}
+ #accueil .hero-text .offer .big{font-size:36px;white-space:nowrap}
+ #accueil .hero-text .offer .big small{font-size:17px}
+ #accueil .hero-text .offer .eng{font-size:13.5px;white-space:nowrap}
+ #accueil .hero-text .launch{font-size:14px;line-height:1.4;padding:10px 12px;margin:13px 0 16px}
+ #accueil .hero-text .launch b{display:inline;font-size:inherit}
+ #accueil .cta-row{gap:8px}
+ #accueil .hero-text .cta-row .btn{min-height:48px;padding:10px 12px;font-size:15px}
+ #accueil .hero-text .cta-row .alt{font-size:13px;line-height:1.5}
+ #accueil .tva{font-size:11.5px;margin-top:9px}
+ #accueil .hero-side{padding:18px 16px 22px}
+ #accueil .windows{gap:0}
+ #accueil .windows>.win-msg{display:none}
+ #accueil .win-mail .mk li:nth-child(n+3),#accueil .win-mail .send{display:none}
+ #accueil .win-mail .compose{position:relative;padding-bottom:24px}
+ #accueil .win-mail .compose::after{content:"";position:absolute;inset:auto 0 0;height:24px;background:linear-gradient(to bottom,transparent,var(--card));pointer-events:none}
+ #accueil .mobile-message-link{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:10px;padding:8px 10px;border:0;background:transparent;color:var(--card);font:700 14px/1.4 "Public Sans",Arial,sans-serif;text-decoration:underline!important;text-underline-offset:4px;cursor:pointer}
+ #accueil .mobile-message-link:focus-visible{outline-color:var(--card)}
+ #accueil .cap{font-size:11.5px;line-height:1.45;margin-top:3px}
+ #accueil .freq{font-size:14px;line-height:1.45;margin-top:8px}
+ #accueil .mobile-message-dialog{position:fixed;inset:0;margin:auto;width:calc(100% - 28px);max-width:420px;max-height:calc(100dvh - 28px);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:var(--rc);background:var(--card);color:var(--ink)}
+ #accueil .mobile-message-dialog:not([open]){display:none}
+ #accueil .mobile-message-dialog::backdrop{background:rgba(13,33,66,.65)}
+ #accueil .mobile-message-dialog .win{position:relative;inset:auto;width:100%;margin:0;transform:none;animation:none;box-shadow:none}
+ #accueil .mobile-message-close{display:flex;align-items:center;justify-content:center;margin:0 0 8px auto;min-height:44px;padding:0 14px;background:var(--soft);border:1px solid var(--line);color:var(--brand);font:700 14px "Public Sans",Arial,sans-serif;cursor:pointer}
+ main>#offres.offers{padding-block:36px}
+ #offres .sub{margin:6px 0 16px}
+ #offres.offers .cards{gap:8px}
+ #offres.offers .card{padding:0;border-radius:var(--rc);min-height:0;min-block-size:0}
+ #offres.offers .card>h3,#offres.offers .card>.p,#offres.offers .card>.d,#offres .card .desktop-summary{display:none}
+ #offres.offers .card details{border:0;margin:0}
+ #offres.offers .card summary{padding:12px 14px;min-height:54px;gap:10px}
+ #offres .card .mobile-summary{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:10px}
+ #offres .mobile-offer-name{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.2}
+ #offres .mobile-offer-price{font-size:16px;white-space:nowrap;font-weight:800;text-align:right}
+ #offres .mobile-price-unit{font-size:11px;display:block;line-height:1.2;font-weight:600;color:var(--ink2)}
+ #offres .mobile-offer-description,#offres .mobile-included{display:block}
+ #offres .mobile-included{font-weight:700;color:var(--brand);margin:10px 0 6px}
+ #offres.offers .card>.link{display:none}
+ #offres.offers .card:has(details[open])>.link{display:inline-flex;margin:0 14px 8px}
+ #offres.offers .more{margin-top:16px}
+ #contact.final{padding-block:34px}
+ #contact.final .wrap{gap:16px}
+ #contact.final .lead,#contact.final .contactline{margin-bottom:8px}
+ #contact.final .radar-form-card{padding:14px}
+ #contact.final .form,#contact.final .form fieldset{gap:9px 10px}
+ #contact.final .form label{font-size:13.5px;gap:3px}
+ #contact.final .form input,#contact.final .form select{height:46px;min-height:46px;padding:0 8px;font-size:16px}
+ #contact.final .form small{font-size:12px}
+ footer.site,body.project-page footer.site{padding:18px 0;font-size:13px}
+ footer.site .wrap{gap:5px 12px;padding-inline:16px}
+ footer.site p:not(.id){gap:0 14px}
+ footer.site a{min-height:44px}
+}
+@media (360px <= width < 600px){
+ #contact.final .form fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (width < 360px){
+ #accueil .hero-text .offer .big{font-size:31px}
+ #accueil .hero-text .offer .eng{font-size:12px}
+}
+
+/* Accueil uniquement : deux aperçus superposés, sans incidence desktop/Radar. */
+.mobile-window-control{display:none}
+@media (width < 600px){
+ #accueil .mobile-stack{position:relative;display:block;isolation:isolate;height:clamp(310px,87vw,370px);overflow:hidden;margin:0 -4px;padding:0}
+ #accueil .mobile-stack>.win{display:flex;position:absolute;inset:auto;min-width:0;max-width:none;margin:0;border-radius:19px;box-shadow:0 8px 24px rgba(0,0,0,.22);animation:none;overflow:hidden}
+ #accueil .mobile-stack>.win-mail{width:78%;left:6px;top:8px;transform:rotate(-3deg);transform-origin:50% 40%;z-index:1}
+ #accueil .mobile-stack>.win-msg{width:62%;right:6px;top:48px;transform:rotate(3deg);transform-origin:50% 40%;z-index:2}
+ #accueil .mobile-stack[data-front="mail"]>.win-mail{z-index:3}
+ #accueil .mobile-stack[data-front="message"]>.win-msg{z-index:3}
+ #accueil .mobile-stack .dots{padding:8px 10px 3px;gap:5px}
+ #accueil .mobile-stack .dots i{width:8px;height:8px}
+ #accueil .mobile-stack .win-head{padding:2px 10px 7px;gap:7px}
+ #accueil .mobile-stack .win-head .ico{width:27px;height:27px;border-radius:7px}
+ #accueil .mobile-stack .win-head .ico svg{width:15px;height:15px}
+ #accueil .mobile-stack .win-head b{font-size:16px}
+ #accueil .mobile-stack .win-head small{font-size:10px}
+ #accueil .mobile-stack .compose{padding:5px 10px 12px;font-size:11.5px;line-height:1.32}
+ #accueil .mobile-stack .compose::after{display:none}
+ #accueil .mobile-stack .compose dl{margin:4px 0}
+ #accueil .mobile-stack .compose .row{grid-template-columns:30px minmax(0,1fr);padding:3px 0}
+ #accueil .mobile-stack .compose .row dt{font-size:10.5px}
+ #accueil .mobile-stack .compose .body{padding:5px 0 0}
+ #accueil .mobile-stack .compose .open{font-size:11.5px;margin-bottom:5px}
+ #accueil .mobile-stack .mk li{padding:5px 0}
+ #accueil .mobile-stack .mk .it,#accueil .mobile-stack .lim{font-size:11.5px}
+ #accueil .mobile-stack .mk .meta{font-size:10.5px}
+ #accueil .mobile-stack .chat{padding:7px 7px 12px;gap:6px}
+ #accueil .mobile-stack .bub{max-width:100%;padding:7px 8px;border-radius:11px;border-bottom-left-radius:4px;font-size:11px;line-height:1.35}
+ #accueil .mobile-stack .bub b{font-size:11px}
+ #accueil .mobile-stack .bub .meta{font-size:10px}
+ #accueil .mobile-stack .bub:nth-child(n+3){display:none}
+ #accueil .mobile-stack::after{content:"";position:absolute;inset:auto 0 0;height:48px;background:linear-gradient(to bottom,rgba(13,33,66,0),var(--brand-d));z-index:5;pointer-events:none}
+ #accueil .mobile-stack .mobile-window-control{display:block;position:absolute;inset:0;z-index:4;border:0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y}
+ #accueil .mobile-stack .mobile-window-control:focus-visible{outline:3px solid var(--brand);outline-offset:-5px}
+ #accueil .mobile-stack .win:has(.mobile-window-control:focus-visible){z-index:4}
+ #accueil .hero-side:has(.mobile-stack) .cap{margin-top:5px}
+}
+@media (width < 600px) and (prefers-reduced-motion:no-preference){
+ #accueil .mobile-stack>.win{transition:translate 200ms ease-out,box-shadow 200ms ease-out}
+ #accueil .mobile-stack[data-front="mail"]>.win-mail,#accueil .mobile-stack[data-front="message"]>.win-msg{translate:0 -2px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+}
+@media (width < 375px){
+ #accueil .mobile-stack{height:380px}
+}
+@media (400px <= width < 600px){
+ #accueil .mobile-stack{height:340px}
+}

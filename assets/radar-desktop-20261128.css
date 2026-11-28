@@ -1,0 +1,49 @@
+/* The existing layout and content remain unchanged at mobile/tablet widths. */
+.radar-page .radar-desktop-only{display:none}
+@media(min-width:901px){
+  .radar-page .site-header{background:var(--card);border-bottom:1px solid var(--line)}
+  #radar.scene{display:block;min-height:0;width:min(1140px,89%);padding:calc(var(--top) + 36px) 0 52px}
+  #radar>.price-shell{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px 30px;width:100%;padding:0;text-shadow:none;align-items:start}
+  #radar .radar-hero,#radar .radar-content,#radar #faq-radar{grid-column:1/-1}
+  #radar .radar-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto 1fr;column-gap:clamp(28px,5vw,78px);row-gap:14px;align-items:start;padding:10px 0 34px;border-bottom:1px solid var(--edge)}
+  #radar .radar-hero>header{display:contents}
+  #radar #radar-title{grid-area:1/1;margin:0;font-size:clamp(39px,4.45vw,64px);font-weight:500;line-height:1.04;letter-spacing:-.06em;max-width:14ch}
+  #radar .radar-hero>header>p{grid-area:2/1;max-width:44ch;font-size:16px;line-height:1.65;color:var(--ink2)}
+  #radar .radar-plan{grid-area:3/1;align-self:start;padding-top:15px}
+  #radar .radar-plan .price-block{padding:0}
+  #radar .radar-plan .price-block strong{font-size:49px}
+  #radar .radar-plan .price-footnote{margin-top:13px;padding-top:11px;font-size:12px;max-width:42ch}
+  #radar .radar-main-request{grid-area:1/2/4/3;min-width:0;padding:23px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);scroll-margin-top:24px}
+  #radar .radar-form-heading{display:block;font-size:20px;line-height:1.3;font-weight:550;letter-spacing:-.025em;color:var(--ink2)}
+  #radar .radar-main-request fieldset{margin:13px 0 4px}
+  #radar .radar-main-request label{margin-top:10px}
+  #radar .radar-main-request .send{width:100%;margin-top:14px}
+  #radar .radar-main-request .fine{font-size:12px;text-align:center;line-height:1.5}
+  #radar .radar-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+  #radar .radar-content>.mobile-pricing{padding:19px 23px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);min-width:0}
+  #radar .radar-content small{display:block;color:var(--ink2);margin-bottom:7px}
+  #radar .radar-content .price-grid{display:block}
+  #radar .radar-content details{border-bottom:1px solid var(--line)}
+  #radar .radar-content details:last-child{border-bottom:0}
+  #radar .radar-content summary{min-height:46px;font-size:17px;line-height:1.35;letter-spacing:-.015em;color:var(--ink2)}
+  #radar .radar-content details p{font-size:14px;line-height:1.6;margin:0 0 3px;padding:0 0 12px;max-width:55ch}
+  #radar .radar-content .steps{padding-left:22px}
+  #radar .radar-content .steps li{padding:6px 0}
+  #radar .radar-content .steps li::before{display:none}
+  #radar .radar-content .steps li p{padding-bottom:0}
+  #radar .follow-up{margin:13px 0 0;padding:13px 0 0}
+  #radar .follow-up .contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px}
+  #radar .follow-up [data-radar-request]{display:none}
+  #radar .follow-up .radar-repeat-cta{display:inline-flex;width:100%;font-weight:550}
+  #radar .follow-up .contact-links>a:not(.pill){min-height:35px;font-size:13px;color:var(--ink2)}
+  #radar .case-study{border-top:1px solid var(--line);padding-top:24px;min-width:0}
+  #radar .case-study h2{font-size:clamp(23px,2.55vw,34px);line-height:1.15;letter-spacing:-.04em;margin:0 0 14px}
+  #radar .case-study h3{font-size:19px;line-height:1.25;letter-spacing:-.025em;margin:18px 0 7px}
+  #radar .case-study p{max-width:66ch;font-size:14px;line-height:1.65;margin:0 0 9px}
+  #radar .radar-pricing-info{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc)}
+  #radar #faq-radar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;align-items:start}
+  #radar #faq-radar h2{grid-column:1/-1;margin-bottom:16px}
+  #radar #faq-radar details{border-bottom:1px solid var(--line)}
+  #radar #faq-radar summary{display:list-item;min-height:0;padding:13px 0;font-size:16px;line-height:1.45}
+  #radar #faq-radar details p{padding:0 0 10px;margin:0}
+}

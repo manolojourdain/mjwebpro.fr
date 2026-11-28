@@ -21,21 +21,23 @@ function newRequestId() {
 }
 
 function data() {
+  const radar = mode === 'project' && fields.offer.value === 'radar';
+  const message = fields.message.value.trim();
   return {
     kind: mode,
-    offer: mode === 'project' ? fields.offer.value : '',
+    offer: mode === 'project' && !radar ? fields.offer.value : '',
     name: fields.name.value.trim(), email: fields.email.value.trim(),
-    company: fields.company.value.trim(), message: fields.message.value.trim(),
+    company: fields.company.value.trim(), message: radar && message ? 'Offre : Radar Chantiers Bretagne\n' + message : message,
     url: mode === 'audit' ? fields.url.value.trim() : '',
     website: fields.website.value, requestId
   };
 }
 function draft(payload) {
-  const subject = mode === 'audit' ? 'Demande de diagnostic de site' : 'Demande de projet — ' + (payload.offer || 'À préciser');
+  const subject = mode === 'audit' ? 'Demande de diagnostic de site' : 'Demande de projet : ' + (fields.offer.value === 'radar' ? 'Radar Chantiers Bretagne' : payload.offer || 'À préciser');
   const body = [subject, payload.url, payload.message, '', payload.name, payload.company, payload.email].filter(Boolean).join('\n');
   return 'mailto:contact@mjwebpro.fr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
-const offers = {'acquisition':'Acquisition & conversion','securite':'Sécurité','presence':'Présence & visibilité','ia':'IA & automatisations'};
+const offers = {'radar':'radar','acquisition':'Acquisition & conversion','securite':'Sécurité','presence':'Présence & visibilité','ia':'IA & automatisations'};
 const selected = new URLSearchParams(location.search).get('offre');
 fields.offer.value = Object.hasOwn(offers, selected) ? offers[selected] : '';
 fields.url.disabled = true;

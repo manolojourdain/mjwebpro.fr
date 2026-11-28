@@ -1,10 +1,9 @@
 /* V9 : formulaire compact, sans bloquer le scroll ni masquer les erreurs. */
-.optional-company summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:#c7c7c9;list-style:none;cursor:pointer}
+.optional-company summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--ink2);list-style:none;cursor:pointer}
 .optional-company summary::before{content:'+';margin-right:8px}
 .optional-company[open] summary::before{content:'−'}
 @media(max-width:767px){
- .project-page .site-header{background:#050505;padding-top:env(safe-area-inset-top,0px);min-height:calc(var(--top) + env(safe-area-inset-top,0px))}
- .project-page #wave{opacity:.44}
+ .project-page .site-header{background:var(--card);padding-top:env(safe-area-inset-top,0px);min-height:calc(var(--top) + env(safe-area-inset-top,0px))}
  .project-layout{margin:0 auto;gap:12px;padding:calc(var(--top) + env(safe-area-inset-top,0px) + 14px) 0 18px}
  .project-heading small{font-size:10px}
  .project-heading h1{font-size:clamp(30px,8vw,38px);margin:4px 0 5px;line-height:1.08;letter-spacing:-.045em}

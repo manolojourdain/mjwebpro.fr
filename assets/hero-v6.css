@@ -1,0 +1,105 @@
+#accueil.radar-hero-v6{display:grid;grid-template-columns:1fr 1.05fr;padding:0}
+#accueil .hero-text{background:var(--brand);color:var(--card);padding:52px 48px 56px max(28px,calc((100vw - 1180px)/2 + 28px))}
+#accueil.radar-hero-v6 h1{color:var(--card);font-size:clamp(38px,4.3vw,60px);max-width:13ch;margin-bottom:20px}
+#accueil.radar-hero-v6 .lead{font-size:18.5px;color:var(--on-brand);max-width:46ch;margin-bottom:26px}
+#accueil .offer{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+#accueil .offer .big{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1;color:var(--card)}
+#accueil .offer .big small{font-size:22px;font-weight:600;letter-spacing:0}
+#accueil .offer .eng{color:var(--on-brand);font-size:17px}
+#accueil .launch{background:var(--brand-d);border-radius:var(--rc);padding:15px 18px;margin:18px 0 26px;max-width:480px;color:var(--card);font-size:16.5px;line-height:1.4}
+#accueil .launch b{display:block;font-size:16.5px}
+#accueil .launch s{text-decoration-thickness:2px}
+#accueil .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+#accueil.radar-hero-v6 .btn{background:var(--card);color:var(--brand);border-color:var(--card)}#accueil.radar-hero-v6 .btn:hover{background:var(--soft)}
+#accueil .cta-row .alt{color:var(--on-brand);font-size:16px}
+#accueil .cta-row .alt a{color:var(--card);font-weight:700;text-decoration:none;white-space:nowrap}
+#accueil .tva{display:block;margin-top:18px;font-size:13px;color:var(--on-brand)}
+#accueil .hero-side{background:var(--brand-d);padding:36px max(24px,calc((100vw - 1180px)/2 + 24px)) 28px 16px;overflow:hidden}
+#accueil .windows{position:relative;height:620px;margin:4px 0 72px 0}
+#accueil .win{position:absolute;width:min(355px,51%);background:var(--card);border-radius:var(--rw);box-shadow:var(--sh);overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
+#accueil .win-mail{top:10px;left:0;z-index:1;transform:rotate(-5deg)}
+#accueil .win-msg{top:56px;right:0;z-index:2;transform:rotate(4.5deg)}
+#accueil .dots{display:flex;gap:7px;padding:11px 16px 4px}
+#accueil .dots i{width:11px;height:11px;border-radius:50%;display:block}
+#accueil .dots .r{background:var(--dot-red)}#accueil .dots .y{background:var(--dot-yellow)}#accueil .dots .g{background:var(--dot-green)}
+#accueil .win-head{display:flex;align-items:center;gap:10px;padding:2px 16px 10px;border-bottom:1px solid var(--line)}
+#accueil .win-head .ico{width:36px;height:36px;border-radius:10px;background:var(--brand);color:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
+#accueil .win-head b{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:20px;font-weight:700;color:var(--brand);letter-spacing:-.02em;line-height:1}
+#accueil .win-head small{display:block;font-weight:400;font-size:12.5px;color:var(--ink2);margin-top:2px}
+#accueil .compose{padding:8px 16px 12px;font-size:13.5px;line-height:1.35;flex:1;display:flex;flex-direction:column;gap:0}
+#accueil .compose .row{display:grid;grid-template-columns:44px 1fr;gap:4px;padding:5px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#accueil .compose .row dt{color:var(--ink2);font-size:12.5px}
+#accueil .compose .row dd{margin:0;font-weight:600}
+#accueil .compose .body{padding:8px 0 4px;flex:1}
+#accueil .compose .open{font-size:13.5px;margin-bottom:8px}
+#accueil .mk{list-style:none;margin:0;padding:0}
+#accueil .mk li{padding:6px 0;border-top:1px solid var(--line)}
+#accueil .mk .it{font-weight:700;font-size:13.5px;line-height:1.3}
+#accueil .lim{font-weight:800;font-size:13px;color:var(--sig)}
+#accueil .mk .meta{font-size:12.5px;color:var(--ink2)}
+#accueil .send{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;align-self:flex-end;min-height:36px;padding:0 18px;border-radius:10px;background:var(--brand);color:var(--card);font:700 14px/1 "Public Sans",Arial,sans-serif;pointer-events:none;user-select:none}
+#accueil .chat{padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--soft);flex:1}
+#accueil .bub{background:var(--card);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:4px;padding:8px 12px;max-width:92%;font-size:13.5px;line-height:1.4;display:grid;gap:2px;box-shadow:none}
+#accueil .bub b{font-size:13.5px}
+#accueil .bub .meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);margin-top:3px;font-feature-settings:"tnum"}
+#accueil .bub .meta svg{color:var(--brand)}
+#accueil .cap{font-size:12.5px;color:var(--on-brand);line-height:1.45;margin-top:18px;max-width:62ch}
+#accueil .freq{font-weight:700;font-size:15px;color:var(--card);margin-top:10px}
+
+/* V6 : adaptation de la maquette au code existant, sans modifier les sections suivantes. */
+#accueil.radar-hero-v6{width:100%;margin:0;padding:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch;text-align:left}
+#accueil .hero-text{min-width:0}
+#accueil .hero-text h1{color:var(--card)!important;line-height:1.06!important;font-size:clamp(38px,4.3vw,60px)}
+#accueil .hero-text .lead,#accueil .hero-text .alt,#accueil .hero-text .eng,#accueil .tva{color:var(--on-brand);font-weight:400}
+#accueil .hero-text .launch,#accueil .hero-text .launch b,#accueil .hero-text .offer .big,#accueil .hero-text .offer .big small{color:var(--card)}
+#accueil .hero-text .offer{margin:0}
+#accueil .hero-text .cta-row .btn{color:var(--brand);background:var(--card);border-color:var(--card);white-space:normal;text-align:center}
+#accueil .hero-text .cta-row .btn:hover{background:var(--soft);border-color:var(--soft)}
+#accueil .hero-text a:focus-visible{outline:3px solid var(--card);outline-offset:3px}
+#accueil .hero-text .alt a{text-decoration:underline;text-underline-offset:3px}
+#accueil .hero-side{min-width:0;overflow:visible;padding:36px 24px 28px}
+#accueil .windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:48px;height:auto;padding:20px 30px 30px;margin:0}
+#accueil .win{position:relative;inset:auto;width:100%;min-width:0;max-width:none;box-shadow:var(--sh);border:1px solid var(--line)}
+#accueil .win-mail{transform:rotate(-5deg);z-index:1}
+#accueil .win-msg{transform:rotate(4.5deg);margin-top:46px;z-index:2}
+#accueil .win-head b{color:var(--brand);letter-spacing:-.02em}
+#accueil .win-head small{color:var(--ink2);letter-spacing:0}
+#accueil .compose dl{margin:12px 0}
+#accueil .compose .row{display:grid;grid-template-columns:44px minmax(0,1fr);min-width:0}
+#accueil .compose .row dd{overflow-wrap:anywhere}
+#accueil .compose .it,#accueil .compose .open b,#accueil .bub b{color:var(--ink)}
+#accueil .compose .lim,#accueil .bub .lim{color:var(--sig);font-weight:800}
+#accueil .compose .meta,#accueil .bub .meta{color:var(--ink2)}
+#accueil .compose .send{border:0;margin:8px 0 0;min-height:36px;align-self:flex-end;border-radius:var(--r);color:var(--card);background:var(--brand);pointer-events:none}
+#accueil .bub{box-shadow:none}
+#accueil .bub>span:not(.meta){color:var(--ink)}
+#accueil .bub .lim{display:inline}
+#accueil .cap{color:var(--on-brand);margin:12px 0 0;max-width:62ch}
+#accueil .freq{color:var(--card);margin:10px 0 0}
+#accueil .dots{--dot-red:#E24B4A;--dot-yellow:#E0B43B;--dot-green:#3FA66B}
+#accueil .dots .r{background:var(--dot-red)}
+#accueil .dots .y{background:var(--dot-yellow)}
+#accueil .dots .g{background:var(--dot-green)}
+@media(min-width:901px) and (max-width:1100px){
+ #accueil.radar-hero-v6{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ #accueil .hero-text{padding:36px 24px}
+ #accueil .hero-side{padding:26px 16px}
+ #accueil .windows{gap:30px;padding:16px 19px 30px}
+ #accueil .win-mail{transform:rotate(-3deg)}
+ #accueil .win-msg{transform:rotate(3deg)}
+ #accueil .compose{padding-inline:12px}
+ #accueil .chat{padding-inline:10px}
+}
+@media(max-width:900px){
+ #accueil.radar-hero-v6{grid-template-columns:minmax(0,1fr)}
+ #accueil .hero-text{padding:36px 20px 40px}
+ #accueil .hero-side{padding:28px 16px 24px}
+ #accueil .cta-row .btn{width:100%}
+ #accueil .offer .big{font-size:42px}
+ #accueil .windows{display:flex;flex-direction:column;gap:16px;padding:0;margin:0}
+ #accueil .win{width:100%;transform:none;margin:0}
+ #accueil .cap{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){#accueil *,#accueil *::before,#accueil *::after{transition:none!important;animation:none!important}}
+
+body[data-scene="accueil"]:has(#accueil.radar-hero-v6) .rail{visibility:hidden}

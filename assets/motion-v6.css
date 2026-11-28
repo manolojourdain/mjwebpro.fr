@@ -1,0 +1,85 @@
+/* Ajustements V6 : contenu sur mesure et mouvement progressif, sans dépendance. */
+#offres .card .sur-mesure{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+#offres .card .sur-mesure strong{display:block;font-weight:700;color:var(--brand);margin-bottom:6px}
+#offres .card .sur-mesure p{font-size:inherit;line-height:1.55;margin:0}
+#radar.info details summary::after,#offres.offers details summary::after,.creation-page-v6 #creation details summary::after{
+ content:"";width:9px;height:9px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 3px 4px 4px
+}
+#radar.info details[open] summary::after,#offres.offers details[open] summary::after,.creation-page-v6 #creation details[open] summary::after{content:"";transform:rotate(225deg)}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ #radar.info details summary::after,#offres.offers details summary::after,.creation-page-v6 #creation details summary::after{transition:transform 240ms ease-out}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  main details{interpolate-size:allow-keywords}
+  main details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size 240ms ease-out,opacity 240ms ease-out,content-visibility 240ms allow-discrete}
+  main details[open]::details-content{block-size:auto;opacity:1}
+ }
+ .mj-details-moving{overflow:clip}
+ @keyframes mj-reveal{from{opacity:.65;translate:0 12px}to{opacity:1;translate:0 0}}
+ .mj-revealed{animation:mj-reveal 320ms ease-out backwards}
+ .cards>.mj-revealed:nth-child(2),#avis .mj-revealed:nth-of-type(2){animation-delay:60ms}
+ .cards>.mj-revealed:nth-child(3),#avis .mj-revealed:nth-of-type(3){animation-delay:120ms}
+ .cards>.mj-revealed:nth-child(4){animation-delay:180ms}
+ #accueil .win{animation:mj-reveal 340ms ease-out backwards}
+ #accueil .win-msg{animation-delay:100ms}
+ @media(min-width:901px) and (hover:hover) and (pointer:fine){
+  #accueil .win{transition:translate 240ms ease-out}
+  #accueil .win:hover{translate:0 -2px}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* Même indicateur sur les petits accordéons éditoriaux et le contact. */
+.legal-page-v6 main details>summary{display:flex;align-items:center;gap:12px;list-style:none}
+.legal-page-v6 main details>summary::-webkit-details-marker{display:none}
+.legal-page-v6 main details>summary::marker{content:""}
+.legal-page-v6 main details>summary::before,.project-page .optional-company summary::before{content:"";display:inline-block;flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 8px 4px 0}
+.legal-page-v6 main details[open]>summary::before,.project-page .optional-company[open] summary::before{content:"";transform:rotate(225deg)}
+@media(prefers-reduced-motion:no-preference){
+ .legal-page-v6 main details>summary::before,.project-page .optional-company summary::before{transition:transform 240ms ease-out}
+}
+
+/* The company field is always open on desktop, not a user accordion. */
+@media(min-width:768px){.project-page .optional-company::details-content{content-visibility:visible;block-size:auto;opacity:1;transition:none!important}}
+/* Prevent expanding one accordion from stretching the other cards in its row.
+   Closed card heights match the measured V6 layout; content may grow freely. */
+#offres.offers .cards>.card{align-self:start}
+@media(min-width:901px){#offres.offers .cards>.card{min-block-size:266px}}
+@media(min-width:1060px){body:not(.offres-page-v6) #offres.offers .cards>.card{min-block-size:317px}}
+
+/* Dernières retouches : interactions sans changement de géométrie. */
+main h1,#accueil .hero-text h1,.creation-page-v6 #creation h1{
+ font-family:"Bricolage Grotesque",Arial,sans-serif!important;font-weight:700!important;line-height:1.05!important;letter-spacing:-.01em!important
+}
+.top .menu a{background:transparent;text-decoration:none!important}
+.top .menu a:focus:not(:focus-visible){background:transparent;outline:none}
+.top .menu a:focus-visible{background:var(--brand);outline:3px solid var(--card);outline-offset:-3px}
+.top .cbtn,.top .cbtn:hover,.top .cbtn[aria-expanded=true]{color:var(--brand);background:var(--card)}
+.top nav>a:not(.btn){position:relative;text-decoration:none!important}
+.top nav>a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:#E8742A;transform:scaleX(0);transform-origin:left}
+.top nav>a:not(.btn)[aria-current]::after{transform:scaleX(1)}
+a.brand,a.btn,a.pill,a.brand:hover,a.btn:hover,a.pill:hover,button:not(.review-toggle):hover{ text-decoration:none!important }
+main a:not(.btn):not(.pill),footer.site a{ text-decoration:underline!important;text-decoration-thickness:1px!important;text-decoration-color:currentColor;text-underline-offset:4px }
+main a:not(.btn):not(.pill):hover,footer.site a:hover{ text-decoration-thickness:1px!important }
+.top nav>a:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+#accueil .hero-text a:focus-visible,#contact.final a:focus-visible,.offres-page-v6 .radarcard :focus-visible{outline-color:var(--card)}
+.top .menu a:focus-visible{outline-color:var(--card);outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){
+ :is(a.btn,a.pill,button.btn,button.send,#project-form .send){transition:translate 160ms ease-out,box-shadow 160ms ease-out,background-color 160ms ease-out,border-color 160ms ease-out!important}
+ .top .cbtn,.top .menu a{transition:background-color 160ms ease-out}
+ .top nav>a:not(.btn)::after{transition:transform 200ms ease-out}
+ @media(hover:hover) and (pointer:fine){
+  :is(a.btn,a.pill,button.btn,button.send,#project-form .send):not(:disabled):hover{translate:0 -1px;box-shadow:0 4px 12px rgba(13,33,66,.16)!important;background:#234575!important;border-color:#234575!important;color:var(--card)!important}
+  #accueil .hero-text .cta-row .btn:hover,.offres-page-v6 .radarcard .btn.w:hover,.btn.w:hover{background:var(--soft)!important;border-color:var(--soft)!important;color:var(--brand)!important}
+  .top .cbtn:hover{background:var(--soft)!important}
+  .top .menu a:hover{background:#234575}
+  .top nav>a:not(.btn):hover::after{transform:scaleX(1)}
+  main a:not(.btn):not(.pill):hover,footer.site a:hover{ text-decoration-thickness:2px!important;text-decoration-color:currentColor!important }
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ :is(a.btn,a.pill,button.btn,button.send,#project-form .send):hover{translate:none!important;box-shadow:none!important}
+ .top nav>a:not(.btn)::after{transition:none!important}
+}

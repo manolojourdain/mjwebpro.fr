@@ -18,6 +18,7 @@ function newRequestId() {
 for (const container of requests) {
   const form = container.querySelector('form');
   const fields = form.elements;
+  const v6 = container.hasAttribute('data-radar-v6');
   const status = container.querySelector('[role="status"]');
   form.addEventListener('input', event => {
     event.target.setCustomValidity?.('');
@@ -28,6 +29,8 @@ for (const container of requests) {
     if (sending || delivered) return;
     const company = fields.company.value.trim();
     const email = fields.email.value.trim();
+    const name = v6 ? fields.name.value.trim() : company.slice(0, 100);
+    if (v6) fields.name.setCustomValidity(name ? '' : 'Indiquez votre nom.');
     fields.company.setCustomValidity(company ? '' : "Indiquez le nom de l'entreprise.");
     fields.email.value = email;
     if (!form.reportValidity()) return;
@@ -35,10 +38,22 @@ for (const container of requests) {
     // Keep the existing contact relay contract: the full company and trade
     // are included in the received message, with no new backend dependency.
     const payload = {
-      kind: 'project', offer: '', name: company.slice(0, 100), email, company,
-      message: "Demande d'exemple gratuit — Radar Chantiers\nEntreprise : " + company + "\nMétier : " + fields.trade.value,
+      kind: 'project', offer: '', name, email, company,
+      message: "Demande d'exemple gratuit : Radar Chantiers\nEntreprise : " + company + "\nMétier : " + fields.trade.value,
       url: '', website: fields.website.value
     };
+    if (v6) {
+      const department = fields.department.value;
+      // The existing relay only accepts its allowlisted offer values and generates
+      // the actual email subject itself. Preserve the contract and identify Radar
+      // unambiguously inside the message until the email formatter is authorized.
+      payload.message = "Demande d'exemple Radar : " + company + " (" + department + ")" +
+        "\nOffre : Radar Chantiers Bretagne\nEntreprise : " + company +
+        "\nMétier : " + fields.trade.value + "\nNom : " + name +
+        "\nDépartement : " + department;
+      const phone = fields.phone.value.trim();
+      if (phone) payload.message += "\nTéléphone : " + phone;
+    }
     const fingerprint = JSON.stringify(payload);
     if (fingerprint !== lastPayload) {
       requestId = newRequestId();
@@ -63,14 +78,22 @@ for (const container of requests) {
       delivered = true;
       for (const request of requests) {
         request.querySelector('form').hidden = true;
-        request.querySelector('[role="status"]').textContent = 'Merci ! Vous recevrez votre exemple de brief sous 24 h ouvrées.';
+        request.querySelector('[role="status"]').textContent = request.hasAttribute('data-radar-v6')
+          ? 'Merci, c’est reçu. Je vous réponds par e-mail.'
+          : 'Merci ! Vous recevrez votre exemple de récap sous 24 h ouvrées.';
       }
       status.focus({ preventScroll: true });
     } catch {
       const link = document.createElement('a');
       link.href = 'mailto:contact@mjwebpro.fr';
       link.textContent = 'contact@mjwebpro.fr';
-      status.replaceChildren('Un souci est survenu, écrivez-moi à ', link, '.');
+      if (v6) {
+        link.href = 'tel:+33632086837';
+        link.textContent = '06 32 08 68 37';
+        status.replaceChildren('L’envoi n’a pas abouti. Appelez-moi au ', link, '.');
+      } else {
+        status.replaceChildren('Un souci est survenu, écrivez-moi à ', link, '.');
+      }
     } finally {
       sending = false;
       if (!delivered) for (const request of requests) {

@@ -1,0 +1,58 @@
+/* Pages éditoriales : textes existants, fondations V6. */
+.legal-page-v6 main{width:100%;max-width:860px;margin:0 auto;padding:72px 28px}
+.legal-page-v6 main h1{font-size:clamp(38px,4.3vw,60px);margin:0 0 36px;overflow-wrap:anywhere}
+.legal-page-v6 main section{padding-top:28px;margin-top:28px;border-top:1px solid var(--line)}
+.legal-page-v6 main h2{font-size:clamp(25px,2.6vw,32px)!important;max-width:none;line-height:1.2!important;margin:0 0 16px}
+.legal-page-v6 main p{font-size:17.5px;line-height:1.65;color:var(--ink2);overflow-wrap:anywhere}
+.legal-page-v6 main p+p{margin-top:14px}
+.legal-page-v6 main a{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.creation-page-v6 #creation.scene{width:100%;max-width:none;display:block;min-height:0;margin:0;padding:72px 0}
+.creation-page-v6 #creation .price-shell{width:100%;max-width:var(--wrap);padding:0 28px}
+.creation-page-v6 #creation .split{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:start;margin-bottom:52px}
+.creation-page-v6 #creation .split>*{min-width:0}
+.creation-page-v6 #creation .split header{margin:0}
+.creation-page-v6 #creation .split header>small,.creation-page-v6 #creation .split>div>small{font-size:15px;color:var(--ink2);letter-spacing:0}
+.creation-page-v6 #creation h1{font-size:clamp(38px,4.3vw,60px);line-height:1.06!important;margin:12px 0 20px}
+.creation-page-v6 #creation .split header p{font-size:17.5px;line-height:1.55;max-width:65ch;margin:0 0 24px}
+.creation-page-v6 #creation .split>div{background:var(--soft);padding:26px;border-radius:var(--rc)}
+.creation-page-v6 #creation .price-block{padding:8px 0 14px}
+.creation-page-v6 #creation .price-block strong{font-size:46px;line-height:1.1}
+.creation-page-v6 #creation .price-block span{font-size:15px}
+.creation-page-v6 #creation .offer-promise{font-size:17.5px;line-height:1.55}
+.creation-page-v6 #creation .price-footnote{font-size:13.5px;margin:12px 0}
+.creation-page-v6 #creation .case-study{max-width:840px;margin:36px 0 0;padding-top:36px;border-top:1px solid var(--line)}
+.creation-page-v6 #creation .case-study h2{max-width:none;font-size:clamp(28px,3.2vw,40px)!important;margin:0 0 20px}
+.creation-page-v6 #creation .case-study h3{margin:24px 0 10px}
+.creation-page-v6 #creation .case-study p,.creation-page-v6 #creation .case-study li{font-size:17.5px;line-height:1.65;color:var(--ink2)}
+.creation-page-v6 #creation .case-study p+p{margin-top:14px}
+.creation-page-v6 #creation .steps{list-style:disc;padding-left:24px}
+.creation-page-v6 #creation .steps li{padding:10px 0}
+.creation-page-v6 #creation .steps li::marker{font-size:16px;color:var(--brand)}
+.creation-page-v6 #creation .steps b{font-size:18px;font-weight:700}
+.creation-page-v6 #creation .underlink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-right:18px}
+.creation-page-v6 #creation details.concepts{border:2px solid var(--line);border-radius:var(--rc);padding:0;margin:0 0 10px;background:var(--card)}
+.creation-page-v6 #creation details[open]{border-color:var(--brand)}
+.creation-page-v6 #creation details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:15px 20px;font-size:17px;font-weight:700;color:var(--brand);cursor:pointer}
+.creation-page-v6 #creation details summary::-webkit-details-marker{display:none}
+.creation-page-v6 #creation details summary::marker{content:""}
+.creation-page-v6 #creation details summary::after{content:"+";font-size:25px;flex:none}
+.creation-page-v6 #creation details[open] summary::after{content:"–"}
+.creation-page-v6 #creation details p{max-width:none;margin:0;padding:0 20px 18px}
+.creation-page-v6 #creation .follow-up{margin-top:48px;padding:28px;border:0;background:var(--soft);border-radius:var(--rc);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px}
+.creation-page-v6 #creation .follow-up h2{margin-bottom:12px}
+.creation-page-v6 #creation .follow-up p{font-size:17.5px}
+.creation-page-v6 #creation .pill{white-space:normal;text-align:center}
+@media(max-width:900px){
+ .legal-page-v6 main{padding:52px 20px}
+ .creation-page-v6 #creation.scene{padding:52px 0}
+ .creation-page-v6 #creation .price-shell{padding:0 20px}
+ .creation-page-v6 #creation .split,.creation-page-v6 #creation .follow-up{grid-template-columns:minmax(0,1fr);gap:24px}
+ .creation-page-v6 #creation .split{margin-bottom:36px}
+ .creation-page-v6 #creation .split>div,.creation-page-v6 #creation .follow-up{padding:20px}
+ .creation-page-v6 #creation .case-study{margin-top:28px;padding-top:28px}
+ .creation-page-v6 #creation details summary{padding:14px 16px}
+ .creation-page-v6 #creation details p{padding:0 16px 16px}
+}
+
+/* Contrôle final : cible clavier de l’adresse légale. */
+.legal-page-v6 main summary{min-height:44px;cursor:pointer;padding-block:9px;color:var(--brand);font-weight:600}

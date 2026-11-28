@@ -1,0 +1,75 @@
+#radar .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+#radar details,#offres details{border:2px solid var(--line);border-radius:var(--rc);margin-bottom:10px;background:var(--card);transition:border-color .2s}
+#radar details[open],#offres details[open]{border-color:var(--brand)}
+#radar summary,#offres summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;color:var(--brand);padding:17px 22px;min-height:56px;align-items:center;border-radius:var(--rc)}
+#radar summary::-webkit-details-marker,#offres summary::-webkit-details-marker{display:none}
+#radar summary::after,#offres summary::after{content:"+";font-size:26px;line-height:1;font-weight:600}
+#radar details[open] summary::after,#offres details[open] summary::after{content:"–"}
+#radar details>div,#offres details>div{padding:0 22px 18px;color:var(--ink2)}
+#radar details ul,#offres details ul{list-style:none;margin:0;padding:0}
+#radar details li,#offres details li{padding:9px 0;border-top:1px solid var(--line)}
+#radar details li:first-child,#offres details li:first-child{border-top:0;padding-top:2px}
+#radar details p+p,#offres details p+p{margin-top:10px}
+#radar details strong,#offres details strong{color:var(--ink)}
+#radar .qa,#offres .qa{margin-bottom:12px}#radar .qa b,#offres .qa b{display:block;color:var(--ink)}
+#radar .story h2,#offres .story h2{margin-bottom:14px}
+#radar .story p+p,#offres .story p+p{margin-top:12px}
+#radar .story .by,#offres .story .by{margin-top:16px;font-size:15.5px;color:var(--ink2)}
+/* offers */
+#offres{background:var(--soft)}
+#offres h2{max-width:none}
+#offres .sub{color:var(--ink2);margin:8px 0 28px}
+#offres .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+#offres .card{background:var(--card);border-radius:var(--rc);padding:22px;display:flex;flex-direction:column}
+#offres .card h3{margin-bottom:8px}
+#offres .card .p{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:30px;color:var(--brand);letter-spacing:-.02em}
+#offres .card .p span{font:600 15px "Public Sans",Arial,sans-serif;color:var(--ink2);letter-spacing:0}
+#offres .card .d{color:var(--ink2);margin:6px 0 14px;font-size:16.5px;flex:1}
+#offres .card details{border-width:1.5px;margin-bottom:14px}
+#offres .card summary{font-size:15.5px;padding:11px 14px;min-height:46px}
+#offres .card summary::after{font-size:22px}
+#offres .card details>div{padding:0 14px 12px;font-size:15.5px}
+#offres .card details li{padding:7px 0}
+#offres .card .link{margin-top:auto;align-self:flex-start}
+#offres .more{margin-top:24px}
+
+/* Sections A2/A3 : isolation des styles de l'ancien site. */
+main>#radar.info,main>#offres.offers{width:100%;margin:0;min-height:0;display:block;padding:72px 0}
+main>#radar.info .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+main>#radar.info .story{min-width:0}
+#radar.info .story h2{margin-bottom:14px}
+#radar.info .story p:not(.by){color:var(--ink)}
+#radar.info .qa b{display:block}
+#radar.info details,#offres.offers details{box-shadow:none}
+#radar.info details summary,#offres.offers details summary{list-style:none;text-decoration:none;min-width:0}
+#radar.info details summary::marker,#offres.offers details summary::marker{content:""}
+#radar.info details summary::after,#offres.offers details summary::after{flex:none}
+#offres.offers .cards{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+#offres.offers .card{min-width:0;align-self:stretch;border:0;box-shadow:none}
+#offres.offers .card h3{margin:0 0 8px}
+#offres.offers .card .p{color:var(--brand);font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:30px;line-height:1.25}
+#offres.offers .card .p span{font:600 15px "Public Sans",Arial,sans-serif;color:var(--ink2)}
+#offres.offers .card .link{display:inline-flex;align-items:center;min-height:44px}
+#offres.offers .card details>div{min-width:0;overflow-wrap:anywhere}
+#offres.offers .more{margin-top:24px}
+#contact.final{background:var(--brand-d);padding:72px 0}
+#contact.final .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+#contact.final h2{color:var(--card)!important;margin-bottom:14px}
+#contact.final .lead,#contact.final .contactline{color:var(--on-brand);margin-bottom:14px}
+#contact.final .contactline a{color:var(--card);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#contact.final .btn.w{justify-self:start;background:var(--card);color:var(--brand);border-color:var(--card);white-space:normal;text-align:center}
+#contact.final a:focus-visible{outline:3px solid var(--card);outline-offset:3px}
+@media(max-width:1059px){#offres.offers .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ main>#radar.info,main>#offres.offers,#contact.final{padding:52px 0}
+ main>#radar.info .wrap,#contact.final .wrap{grid-template-columns:minmax(0,1fr);gap:34px}
+ #offres.offers .cards{grid-template-columns:minmax(0,1fr)}
+ #radar.info summary{font-size:17px;padding:15px 16px}
+ #radar.info details>div{padding:0 16px 16px}
+ #contact.final .btn.w{width:100%}
+}
+
+/* Page Radar : A2 seul, sans histoire ; paragraphe SEO B. */
+.radar-page-v6 main>#radar.info .wrap{grid-template-columns:minmax(0,1fr)}
+.radar-page-v6 .radar-seo-v6{padding:28px 0;background:var(--card)}
+.radar-page-v6 .radar-seo-v6 p{font-size:15px;color:var(--ink2);max-width:80ch}

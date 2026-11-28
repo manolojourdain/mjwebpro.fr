@@ -1,32 +1,42 @@
-const menu=document.querySelector('#menu');
-const toggle=document.querySelector('#menu-toggle');
-const mobileMenu=matchMedia('(max-width:900px)');
-const content=[...document.querySelectorAll('main,body>footer,.rail')];
-function setMenu(open,restore=false){
-  open=!!open&&mobileMenu.matches;
-  toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
-  menu.classList.toggle('open',open);
-  document.documentElement.classList.toggle('menu-open',open);
-  document.body.classList.toggle('menu-open',open);
-  for(const el of content)el.inert=open;
-  if(restore)toggle.focus();
-  else if(open)menu.querySelector('a')?.focus({preventScroll:true});
+/* Menu Contacter, sans dépendance. */
+(function(){
+var btn=document.getElementById('cbtn');
+var menu=document.getElementById('cmenu');
+if(btn&&menu){
+  var items=[].slice.call(menu.querySelectorAll('[role=menuitem]'));
+  var open=function(on, keyboard, last){
+    btn.setAttribute('aria-expanded',String(on));
+    menu.hidden=!on;
+    if(on&&keyboard)items[last?items.length-1:0].focus();
+  };
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(menu.hidden)open(true,e.detail===0);
+    else open(false);
+  });
+  btn.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter'||e.key===' '){
+      e.preventDefault();open(true,true,e.key==='ArrowUp');
+    }else if(e.key==='Escape'&&!menu.hidden){
+      e.preventDefault();open(false);
+    }else if(e.key==='Tab'&&!e.shiftKey&&!menu.hidden){
+      e.preventDefault();items[0].focus();
+    }
+  });
+  menu.addEventListener('keydown',function(e){
+    var i=items.indexOf(document.activeElement);
+    if(e.key==='Escape'){e.preventDefault();open(false);btn.focus()}
+    else if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus()}
+    else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus()}
+    else if(e.key==='Home'){e.preventDefault();items[0].focus()}
+    else if(e.key==='End'){e.preventDefault();items[items.length-1].focus()}
+    else if(e.key==='Tab'){open(false);btn.focus()}
+  });
+  document.addEventListener('click',function(e){
+    if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)open(false);
+  });
 }
-toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
-menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&menu.classList.contains('open')){setMenu(false,true);return;}
-  if(event.key==='Tab'&&menu.classList.contains('open')){
-    const links=[toggle,...menu.querySelectorAll('a')].filter(el=>el.getClientRects().length);
-    const index=links.indexOf(document.activeElement);
-    event.preventDefault();
-    const next=(index+(event.shiftKey?-1:1)+links.length)%links.length;
-    links[next]?.focus({preventScroll:true});
-  }
-});
-document.addEventListener('click',event=>{if(!event.target.closest('.site-header')&&menu.classList.contains('open'))setMenu(false)});
-mobileMenu.addEventListener('change',()=>setMenu(false));
+})();
 const detailButtons=[...document.querySelectorAll('[data-detail]')];
 const detailPanels=[...document.querySelectorAll('.mobile-offer-panel')];
 function showDetail(key){
@@ -52,3 +62,56 @@ const observer=new IntersectionObserver(entries=>{
   }
 },{rootMargin:'-25% 0px -45% 0px'});
 items.forEach(section=>observer.observe(section));
+
+// V6: progressive motion; content remains visible without JavaScript.
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches) return;
+  if ('IntersectionObserver' in window) {
+    let initial = true;
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        reveal.unobserve(entry.target);
+        // Animate only on arrival below the initial viewport, not on first paint.
+        if (!initial && !motion.matches) entry.target.classList.add('mj-revealed');
+      }
+      initial = false;
+    }, {threshold: 0});
+    document.querySelectorAll('main > section:not(#accueil):not(#offres):not(#avis), #offres .wrap > h2, #offres .radarcard, #offres .card, #avis header, #avis .review-card, #creation .case-study').forEach(el => reveal.observe(el));
+    motion.addEventListener('change', e => { if (e.matches) reveal.disconnect(); });
+  }
+  // Native details animation on modern browsers; lightweight fallback otherwise.
+  if (CSS.supports('interpolate-size: allow-keywords') && CSS.supports('selector(details::details-content)') || !Element.prototype.animate) return;
+  const running = new Map();
+  document.querySelectorAll('main details > summary').forEach(summary => {
+    const details = summary.parentElement;
+    summary.addEventListener('click', e => {
+      if (motion.matches) return;
+      e.preventDefault();
+      const prev = running.get(details);
+      const start = details.getBoundingClientRect().height;
+      const opening = prev ? !prev.opening : !details.open;
+      if (prev) { prev.animation.cancel(); prev.fade.forEach(a => a.cancel()); }
+      details.open = true;
+      const end = opening ? details.getBoundingClientRect().height :
+        summary.getBoundingClientRect().height + details.offsetHeight - details.clientHeight;
+      details.classList.add('mj-details-moving');
+      const opts = {duration:240,easing:'ease-out'};
+      const animation = details.animate([{height:start+'px'},{height:end+'px'}], opts);
+      const fade = [...details.children].filter(el => el !== summary).map(el => el.animate([{opacity:opening?0:1},{opacity:opening?1:0}],opts));
+      running.set(details,{animation,fade,opening});
+      animation.onfinish = () => {
+        if (running.get(details)?.animation !== animation) return;
+        details.open = opening; details.classList.remove('mj-details-moving'); running.delete(details);
+      };
+    });
+  });
+  motion.addEventListener('change', e => {
+    if (!e.matches) return;
+    for (const [details, state] of running) {
+      state.animation.cancel(); state.fade.forEach(a => a.cancel());
+      details.open = state.opening; details.classList.remove('mj-details-moving');
+    }
+    running.clear();
+  });
+})();

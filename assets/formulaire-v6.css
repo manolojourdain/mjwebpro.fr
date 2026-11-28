@@ -1,0 +1,19 @@
+/* Formulaire A4 : même relais, présentation V6. */
+#contact.final .radar-form-card{min-width:0;background:var(--card);border-radius:var(--rc);padding:26px;color:var(--ink)}
+#contact.final .form{display:grid;gap:14px 16px;min-width:0}
+#contact.final .form fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:0;padding:0;border:0;min-width:0}
+#contact.final .form label{display:grid;gap:5px;margin:0;min-width:0;font:600 15px/1.55 "Public Sans",Arial,sans-serif;color:var(--ink)}
+#contact.final .form .full{grid-column:1/-1}
+#contact.final .form input,#contact.final .form select{width:100%;min-width:0;height:50px;border:2px solid var(--field);border-radius:var(--r);padding:0 14px;font:400 16px/1.4 "Public Sans",Arial,sans-serif;background:var(--card);color:var(--ink);margin:0}
+#contact.final .form .opt{font-weight:400;color:var(--ink2)}
+#contact.final .form .btn{width:100%;min-width:0;white-space:normal;text-align:center;background:var(--brand);color:var(--card);border-color:var(--brand)}
+#contact.final .form .btn:hover{background:var(--brand-d)}
+#contact.final .form .btn:disabled{opacity:.7;cursor:wait}
+#contact.final .form small{font-size:13.5px;color:var(--ink2);letter-spacing:0}
+#contact.final .form :focus-visible,#contact.final .ok:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+#contact.final .form .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+#contact.final .ok:empty{display:none}
+#contact.final .ok:not(:empty){background:var(--soft);border-radius:var(--r);padding:14px 16px;color:var(--ink);font-weight:600;margin-top:12px;overflow-wrap:anywhere}
+#contact.final .ok a{color:var(--brand);text-decoration:underline}
+#contact.final .ok a:focus-visible{outline:3px solid var(--brand)}
+@media(max-width:900px){#contact.final .radar-form-card{padding:20px}#contact.final .form fieldset{grid-template-columns:minmax(0,1fr)}}

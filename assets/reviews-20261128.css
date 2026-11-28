@@ -1,0 +1,22 @@
+#avis.scene{min-height:auto;padding-block:60px 48px}
+#avis .price-shell{padding:0;text-shadow:none}
+#avis .price-shell header{margin-bottom:26px}
+#avis h2{margin:8px 0 10px;font-size:clamp(32px,4vw,54px)}
+#avis .reviews-score{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink2)}
+.reviews-score span,.review-rating{color:var(--ink2);letter-spacing:.12em}
+.reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+#avis .review-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px;border:1px solid var(--line);border-radius:var(--rc);background:var(--card);scroll-margin-top:20px}
+#avis .review-card h3{font-size:19px;line-height:1.3;letter-spacing:-.025em;margin:8px 0 0;overflow-wrap:anywhere}
+.review-rating{font-size:16px;white-space:nowrap}
+.review-rating small{letter-spacing:0;font-size:11px;margin-left:6px}
+#avis .review-body{font-size:14px;line-height:1.65;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-line}
+.review-toggle,.review-teaser{padding:0;min-height:36px;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brand)}
+.review-toggle:hover,.review-teaser:hover{text-decoration-color:var(--brand)}
+#avis .underlink{margin-top:14px}
+@media(max-width:900px){.reviews-grid{grid-template-columns:1fr;gap:12px}#avis.scene{padding-block:34px 28px}#avis .review-card{padding:18px;gap:8px}#avis .price-shell header{margin-bottom:18px}.review-toggle{min-height:44px}}
+/* Equal-height previews, without stretching neighbouring reviews when expanded. */
+@media(min-width:901px){
+  .reviews-grid:not(:has(.review-toggle[aria-expanded=true])){align-items:stretch}
+  .reviews-grid:not(:has(.review-toggle[aria-expanded=true])) .review-toggle{margin-top:auto}
+}
+.review-ellipsis{display:none}

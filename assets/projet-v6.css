@@ -1,0 +1,29 @@
+/* Contact D : présentation V6, formulaire existant. */
+.project-page .project-layout{width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start;padding:72px 28px}
+.project-page .project-heading h1{font-size:clamp(38px,4.3vw,60px);line-height:1.06;margin:0 0 18px}
+.project-page .project-heading .project-intro{font-size:17.5px;line-height:1.55;color:var(--ink2)}
+.project-page .project-intro a{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-flex;min-height:44px;align-items:center}
+.project-page #project-form{min-width:0;background:var(--soft);border:0;border-radius:var(--rc);padding:26px}
+.project-page #project-form fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+.project-page #project-form label:not([hidden]){font:600 15px/1.55 "Public Sans",Arial,sans-serif;color:var(--ink);margin:0 0 14px}
+.project-page #project-form label[hidden]{display:none}
+.project-page #project-form input,.project-page #project-form textarea,.project-page #project-form select{display:block;width:100%;min-width:0;min-height:50px;padding:10px 14px;margin:5px 0 0;background:var(--card);border:2px solid var(--field);border-radius:var(--r);color:var(--ink);font:400 16px/1.4 "Public Sans",Arial,sans-serif}
+.project-page #project-form textarea{min-height:108px;height:auto;resize:vertical}
+.project-page #project-form .field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-page #project-form .optional-company summary{font-size:15px;color:var(--brand);font-weight:600;min-height:44px}
+.project-page #project-form .optional-company label{margin-bottom:0}
+.project-page #project-form .send{width:100%;min-height:54px;margin:14px 0 0;border-radius:var(--r);background:var(--brand);color:var(--card);font-weight:700}
+.project-page #project-form .send:hover{background:var(--brand-d)}
+.project-page #project-form .fine{font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.project-page #project-form .fine a,.project-page #project-form .alternate{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.project-page #project-form .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+.project-page #project-form :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.project-page #project-form [role=status]{color:var(--ink);overflow-wrap:anywhere}
+.project-page #project-form [role=status]:empty{display:none}
+.project-page footer.site{padding:28px 0;font-size:15px}
+.project-page footer.site a{min-height:44px}
+@media(max-width:900px){
+ .project-page .project-layout{grid-template-columns:minmax(0,1fr);gap:28px;padding:52px 20px}
+ .project-page #project-form{padding:20px}
+ .project-page #project-form .field-row{grid-template-columns:minmax(0,1fr);gap:0}
+}
