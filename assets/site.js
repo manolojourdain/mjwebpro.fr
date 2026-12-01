@@ -89,27 +89,47 @@ items.forEach(section=>observer.observe(section));
       if (motion.matches) return;
       e.preventDefault();
       const prev = running.get(details);
-      const start = details.getBoundingClientRect().height;
       const opening = prev ? !prev.opening : !details.open;
-      if (prev) { prev.animation.cancel(); prev.fade.forEach(a => a.cancel()); }
+      if (prev) { prev.animation?.cancel(); prev.fade.forEach(a => a.cancel()); }
+      // Mesures avant toute écriture, pour ne pas forcer un reflow synchrone.
+      const start = details.getBoundingClientRect().height;
+      const closed = summary.getBoundingClientRect().height + details.offsetHeight - details.clientHeight;
+      details.style.height = start + 'px';
+      details.style.overflow = 'clip';
       details.open = true;
-      const end = opening ? details.getBoundingClientRect().height :
-        summary.getBoundingClientRect().height + details.offsetHeight - details.clientHeight;
-      details.classList.add('mj-details-moving');
-      const opts = {duration:240,easing:'ease-out'};
-      const animation = details.animate([{height:start+'px'},{height:end+'px'}], opts);
-      const fade = [...details.children].filter(el => el !== summary).map(el => el.animate([{opacity:opening?0:1},{opacity:opening?1:0}],opts));
-      running.set(details,{animation,fade,opening});
-      animation.onfinish = () => {
-        if (running.get(details)?.animation !== animation) return;
-        details.open = opening; details.classList.remove('mj-details-moving'); running.delete(details);
-      };
+      const token = {};
+      running.set(details,{animation:null,fade:[],opening,token});
+      requestAnimationFrame(() => {
+        if (running.get(details)?.token !== token) return;
+        const end = opening ? details.scrollHeight + details.offsetHeight - details.clientHeight : closed;
+        details.classList.add('mj-details-moving');
+        const opts = {duration:240,easing:'ease-out'};
+        const animation = details.animate([{height:start+'px'},{height:end+'px'}], opts);
+        const fade = [...details.children].filter(el => el !== summary).map(el => el.animate([{opacity:opening?0:1},{opacity:opening?1:0}],opts));
+        running.set(details,{animation,fade,opening,token});
+        const finish = () => {
+          if (running.get(details)?.animation !== animation) return;
+          details.style.height = '';
+          details.style.overflow = '';
+          details.open = opening;
+          details.classList.remove('mj-details-moving');
+          running.delete(details);
+        };
+        animation.onfinish = finish;
+        animation.oncancel = () => {
+          if (running.get(details)?.animation !== animation) return;
+          details.style.height = '';
+          details.style.overflow = '';
+        };
+      });
     });
   });
   motion.addEventListener('change', e => {
     if (!e.matches) return;
     for (const [details, state] of running) {
-      state.animation.cancel(); state.fade.forEach(a => a.cancel());
+      state.animation?.cancel(); state.fade.forEach(a => a.cancel());
+      details.style.height = '';
+      details.style.overflow = '';
       details.open = state.opening; details.classList.remove('mj-details-moving');
     }
     running.clear();
