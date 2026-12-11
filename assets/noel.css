@@ -1,0 +1,144 @@
+/* Offre de Noël — à retirer avec assets/noel.js et les blocs data-noel
+   après le 24/12/2026. Le script masque aussi ces blocs après cette date. */
+
+html.noel-expiree [data-noel]{display:none!important}
+
+.noel-banner{
+  background:#14305A;
+  color:#fff;
+  border-bottom:3px solid #E8742A;
+}
+.noel-banner-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:10px 28px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 14px;
+  color:#fff;
+  font-size:15.5px;
+  line-height:1.4;
+}
+.noel-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:"Bricolage Grotesque",Arial,sans-serif;
+  font-weight:700;
+  font-size:15px;
+  color:#fff;
+  letter-spacing:-.01em;
+}
+.noel-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#E8742A;
+  flex:none;
+}
+.noel-banner-text{
+  flex:1 1 220px;
+  min-width:0;
+  color:#fff;
+}
+.noel-banner-link{
+  color:#fff;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:2px;
+  white-space:nowrap;
+}
+.noel-banner a:hover{color:#fff}
+.noel-banner a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.noel-offer{
+  margin:0 0 32px;
+  scroll-margin-top:12px;
+}
+.noel-offer h2{margin:0 0 8px}
+.noel-lead{max-width:68ch;margin:0 0 16px}
+.noel-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.noel-item{
+  min-width:0;
+  background:#fff;
+  border:1px solid #D3DBE6;
+  border-top:4px solid #E8742A;
+  border-radius:12px;
+  padding:16px 18px 18px;
+}
+.noel-item h3{margin:0 0 6px}
+.noel-price{
+  margin:0 0 8px;
+  font-family:"Bricolage Grotesque",Arial,sans-serif;
+  font-weight:800;
+  font-size:34px;
+  line-height:1;
+  letter-spacing:-.03em;
+  color:#14305A;
+  font-feature-settings:"tnum","lnum";
+}
+.noel-price small{
+  font-family:"Public Sans",Arial,sans-serif;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:0;
+  color:#14305A;
+}
+.noel-item p{margin:0;color:#46566B}
+.noel-item p+p{margin-top:8px}
+.noel-offer a,
+.noel-note a{
+  color:#14305A;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.noel-note a{white-space:nowrap}
+.noel-contact{margin:14px 0 0}
+.noel-tax{margin:10px 0 0;font-size:13.5px;color:#46566B}
+
+.noel-note{
+  margin:10px 0 0;
+  padding:8px 12px;
+  background:#fff;
+  border:1px solid #D3DBE6;
+  border-left:3px solid #E8742A;
+  border-radius:0 10px 10px 0;
+  font-size:14.5px;
+  line-height:1.45;
+  color:#14202E;
+}
+p.noel-row{margin:0 0 16px}
+
+#accueil .hero-text .noel-note,
+.radarcard .noel-note{
+  background:transparent;
+  border:0;
+  border-left:3px solid #E8742A;
+  border-radius:0;
+  color:#fff;
+  padding:2px 0 2px 12px;
+  max-width:520px;
+}
+#accueil .hero-text .noel-note{margin:-6px 0 18px}
+.radarcard .noel-note{margin:-8px 0 16px}
+#accueil .hero-text .noel-note a,
+.radarcard .noel-note a{color:#fff}
+#accueil .hero-text .noel-note a:focus-visible,
+.radarcard .noel-note a:focus-visible,
+.noel-offer a:focus-visible{outline-color:#fff}
+.noel-offer a:focus-visible{outline-color:#14305A}
+
+@media(max-width:760px){
+  .noel-banner-inner{padding:10px 16px;font-size:14.5px}
+  .noel-banner-link{white-space:normal}
+  .noel-grid{grid-template-columns:minmax(0,1fr)}
+  .noel-offer{margin-bottom:24px}
+  .noel-price{font-size:32px}
+}
