@@ -97,11 +97,12 @@ section[id],.anchor-target{scroll-margin-top:92px}
 
 .pricing{padding:84px 0;background:var(--paper)}
 .steps-price{display:grid;gap:18px}
-.step-offer{padding:36px 40px}
+.step-offer{padding:36px 40px;border-radius:16px;overflow:hidden}
 .step-offer.primary{background:var(--navy);color:#fff}
 .step-offer.primary h3,.step-offer.primary .amount,.step-offer.primary .step-kicker{color:#fff}
 .step-offer.primary p,.step-offer.primary li{color:#D6E0EE}
-.step-offer.companion{background:#fff;border-left:6px solid var(--orange)}
+.step-offer.companion{position:relative;background:#fff}
+.step-offer.companion::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--orange)}
 .step-kicker{margin:0 0 10px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-d)}
 .step-offer h3{font-size:clamp(28px,3vw,40px);margin-bottom:10px}
 .amount{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;margin:0 0 14px;color:var(--navy)}
