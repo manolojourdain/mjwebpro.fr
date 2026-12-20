@@ -1,4 +1,4 @@
-/* Offre de Noël — à retirer avec assets/noel.js et les blocs data-noel
+/* Offre de Noël, à retirer avec assets/noel.js et les blocs data-noel
    après le 24/12/2026. Le script masque aussi ces blocs après cette date. */
 
 html.noel-expiree [data-noel]{display:none!important}
