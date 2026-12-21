@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" href="/favicon/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon-180.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/assets/home.css?v=20261221-home12">
+  <link rel="stylesheet" href="/assets/home.css?v=20261221-home13">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"MJ Web Pro","url":"https://mjwebpro.fr/","email":"contact@mjwebpro.fr","telephone":"+33632086837","areaServed":[{"@type":"City","name":"Vannes","containedInPlace":{"@type":"AdministrativeArea","name":"Morbihan","containedInPlace":{"@type":"AdministrativeArea","name":"Bretagne","containedInPlace":{"@type":"Country","name":"France"}}}},{"@type":"AdministrativeArea","name":"Morbihan","containedInPlace":{"@type":"AdministrativeArea","name":"Bretagne","containedInPlace":{"@type":"Country","name":"France"}}},{"@type":"AdministrativeArea","name":"Bretagne","containedInPlace":{"@type":"Country","name":"France"}},{"@type":"Country","name":"France"}],"address":{"@type":"PostalAddress","addressLocality":"Vannes","postalCode":"56000","addressCountry":"FR"},"sameAs":["https://www.instagram.com/mjwebpro","https://www.facebook.com/profile.php?id=61586849853356","https://share.google/otTNNQSEhdt05V8xr"],"@id":"https://mjwebpro.fr/#entreprise","logo":"https://mjwebpro.fr/favicon/icon-512.png","image":"https://mjwebpro.fr/favicon/icon-512.png"},{"@type":"WebSite","@id":"https://mjwebpro.fr/#site","url":"https://mjwebpro.fr/","name":"MJ Web Pro","publisher":{"@id":"https://mjwebpro.fr/#entreprise"}},{"@type":"Service","@id":"https://mjwebpro.fr/#site-vitrine","name":"Site vitrine rapide","url":"https://mjwebpro.fr/","description":"Site vitrine propre, rapide et pensé pour le téléphone, à partir de 290 €. Destiné aux artisans et petites entreprises à Vannes, dans le Morbihan, et à distance dans toute la France. Votre site vitrine clé en main, visible avant de payer.","provider":{"@id":"https://mjwebpro.fr/#entreprise"},"areaServed":[{"@type":"City","name":"Vannes","containedInPlace":{"@type":"AdministrativeArea","name":"Morbihan","containedInPlace":{"@type":"AdministrativeArea","name":"Bretagne","containedInPlace":{"@type":"Country","name":"France"}}}},{"@type":"AdministrativeArea","name":"Morbihan","containedInPlace":{"@type":"AdministrativeArea","name":"Bretagne","containedInPlace":{"@type":"Country","name":"France"}}},{"@type":"Country","name":"France"}],"offers":{"@type":"Offer","price":290,"priceCurrency":"EUR","url":"https://mjwebpro.fr/"}}]}</script>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://mjwebpro.fr/">
@@ -76,19 +76,25 @@
           <div class="phone-screen">
             <div class="mock-top">Atelier Plaques <span>du Golfe</span></div>
             <div class="mock-hero">
-              <small>Artisan BTP · Morbihan</small>
-              <strong>Plaquiste et isolation à Vannes</strong>
-              <p>Prestations, zone d’intervention et appel direct, dès le premier écran.</p>
-              <b>Demander un devis</b>
+              <picture>
+                <source srcset="/assets/exemples/plaquiste-chantier.webp" type="image/webp">
+                <img src="/assets/exemples/plaquiste-chantier.jpg" alt="" width="1280" height="720" decoding="async">
+              </picture>
+              <div class="mock-hero-copy">
+                <small>Artisan BTP · Morbihan</small>
+                <strong>Plaquiste et isolation à Vannes</strong>
+                <p>Prestations, zone d’intervention et appel direct, dès le premier écran.</p>
+                <b>Demander un devis</b>
+              </div>
             </div>
             <div class="mock-list">
               <div><strong>Plâtrerie et cloisons</strong><span>Fiche claire, lisible sur téléphone</span></div>
               <div><strong>Isolation intérieure</strong><span>Zone : Vannes et Golfe du Morbihan</span></div>
             </div>
-            <div class="mock-call">Appel d’exemple · 06 00 00 00 00</div>
+            <div class="mock-call">Demander un devis</div>
           </div>
         </div>
-        <figcaption>Exemple de maquette MJ Web Pro · artisan BTP. Ce n’est pas le site d’un client en ligne.</figcaption>
+        <figcaption>Aperçu mobile d’une maquette artisan BTP</figcaption>
       </figure>
     </div>
   </section>
@@ -97,32 +103,49 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="exemples-title">Exemples de maquettes MJ Web Pro</h2>
-        <p>Trois démonstrations réalisées par MJ Web Pro. Ce ne sont pas des sites clients en ligne, ni des avis, ni des résultats chiffrés.</p>
+        <p>Trois maquettes réalisées par MJ Web Pro pour illustrer le rendu sur téléphone et ordinateur.</p>
       </div>
       <div class="exemple-grid">
         <article class="exemple-card">
-          <div class="exemple-preview btp"><small>Artisan BTP</small><strong>Atelier Plaques du Golfe</strong></div>
+          <a class="exemple-preview" href="/exemples/plaquiste/">
+            <picture>
+              <source srcset="/assets/exemples/plaquiste-chantier.webp" type="image/webp">
+              <img src="/assets/exemples/plaquiste-chantier.jpg" alt="Pièce rénovée avec cloisons, parquet et grandes fenêtres" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <span class="exemple-preview-copy"><small>Artisan BTP</small><strong>Atelier Plaques du Golfe</strong></span>
+          </a>
           <div class="body">
             <p>Maquette plaquiste : prestations, zone d’intervention et bouton d’appel.</p>
             <a class="btn ghost" href="/exemples/plaquiste/">Voir cette maquette</a>
           </div>
         </article>
         <article class="exemple-card">
-          <div class="exemple-preview shop"><small>Commerce local</small><strong>Comptoir des Halles</strong></div>
+          <a class="exemple-preview" href="/exemples/boutique/">
+            <picture>
+              <source srcset="/assets/exemples/boutique-comptoir.webp" type="image/webp">
+              <img src="/assets/exemples/boutique-comptoir.jpg" alt="Comptoir en bois d’une boutique de quartier, avec bocaux et paniers" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <span class="exemple-preview-copy"><small>Commerce local</small><strong>Comptoir des Halles</strong></span>
+          </a>
           <div class="body">
             <p>Maquette boutique : horaires, adresse, rayons et contact.</p>
             <a class="btn ghost" href="/exemples/boutique/">Voir cette maquette</a>
           </div>
         </article>
         <article class="exemple-card">
-          <div class="exemple-preview elec"><small>Artisan technique</small><strong>Rivelec Services</strong></div>
+          <a class="exemple-preview" href="/exemples/electricien/">
+            <picture>
+              <source srcset="/assets/exemples/electricien-tableau.webp" type="image/webp">
+              <img src="/assets/exemples/electricien-tableau.jpg" alt="Tableau électrique ouvert, disjoncteurs et câblage soigné" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <span class="exemple-preview-copy"><small>Artisan technique</small><strong>Rivelec Services</strong></span>
+          </a>
           <div class="body">
             <p>Maquette électricien : dépannage, prestations et téléphone d’abord.</p>
             <a class="btn ghost" href="/exemples/electricien/">Voir cette maquette</a>
           </div>
         </article>
       </div>
-      <p class="exemple-note">Les noms, villes et numéros de ces pages sont fictifs. Ils servent uniquement à montrer la structure d’une maquette.</p>
     </div>
   </section>
 
