@@ -640,3 +640,5 @@ main a:not(.btn):not(.pill):hover,footer.site a:hover{ text-decoration-thickness
 @media (400px <= width < 600px){
  #accueil .mobile-stack{height:340px}
 }
+
+.top{position:sticky;top:0;background:#fff;z-index:40}

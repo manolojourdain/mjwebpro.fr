@@ -1,4 +1,4 @@
-/* Accueil MJ Web Pro. La page /radar n’utilise pas cette feuille. */
+/* Accueil MJ Web Pro. */
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/bricolage-grotesque-500-800.woff2) format("woff2")}
 @font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/public-sans-400-700.woff2) format("woff2")}
 
@@ -33,7 +33,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;font-weight:700;letter-
 section[id],.anchor-target{scroll-margin-top:92px}
 .anchor-target{display:block;height:0}
 
-.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(20,48,90,.04)}
 .site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .brand{display:inline-flex;align-items:center;text-decoration:none;flex:none}
 .brand svg{display:block;width:144.675px;height:36px}
@@ -58,8 +58,26 @@ section[id],.anchor-target{scroll-margin-top:92px}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15.5px}
 .btn.full{width:100%}
 
-.hero{background:var(--navy);color:#fff;padding:72px 0 80px}
-.hero-copy{max-width:58rem}
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);gap:36px 48px;align-items:center}
+.hero-copy{max-width:38rem}
+.hero-visual{margin:0;display:grid;justify-items:center;gap:12px}
+.hero-visual figcaption{color:#D6E0EE;font-size:14px;text-align:center;max-width:28ch}
+.phone{width:min(280px,78vw);background:#0B1220;border-radius:36px;padding:12px 10px 16px;box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.phone-notch{width:92px;height:10px;border-radius:999px;background:#1B2433;margin:4px auto 10px}
+.phone-screen{background:#fff;border-radius:26px;overflow:hidden;min-height:460px;color:#1E242B}
+.mock-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #E6E4DF;font-size:12px;font-weight:800}
+.mock-top span{color:#D4532A}
+.mock-hero{background:#1E242B;color:#fff;padding:18px 14px 16px}
+.mock-hero small{display:inline-block;background:#D4532A;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:700;margin-bottom:8px}
+.mock-hero strong{display:block;font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:20px;line-height:1.15;margin-bottom:8px}
+.mock-hero p{margin:0 0 12px;color:rgba(255,255,255,.88);font-size:12.5px}
+.mock-hero b{display:inline-flex;min-height:34px;align-items:center;padding:0 10px;border-radius:8px;background:#D4532A;font-size:12px}
+.mock-list{display:grid;gap:8px;padding:12px}
+.mock-list div{border:1px solid #E6E4DF;border-radius:10px;padding:10px}
+.mock-list strong{display:block;font-size:13px}
+.mock-list span{display:block;color:#55606E;font-size:12px}
+.mock-call{margin:0 12px 14px;background:#F8F7F4;border-radius:10px;padding:10px;font-size:12.5px;font-weight:700}
 .kicker{display:block;margin:0 0 16px;color:#F0B089;font-weight:700;font-size:14.5px;letter-spacing:.04em;text-transform:uppercase}
 .hero h1{color:#fff;font-size:clamp(38px,5vw,64px);max-width:18ch;margin-bottom:18px}
 .hero .lead{font-size:19px;color:#D6E0EE;max-width:54ch;margin-bottom:20px}
@@ -114,6 +132,19 @@ section[id],.anchor-target{scroll-margin-top:92px}
 .plan-note{margin-top:18px;color:var(--muted);font-size:15px}
 .plan-note a{color:var(--navy);font-weight:700}
 
+.exemples{padding:84px 0;background:#fff}
+.exemple-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.exemple-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:grid}
+.exemple-preview{min-height:168px;padding:20px;color:#fff}
+.exemple-preview.btp{background:linear-gradient(160deg,#1E242B,#3a2a24)}
+.exemple-preview.shop{background:linear-gradient(160deg,#3b2420,#8a4336)}
+.exemple-preview.elec{background:linear-gradient(160deg,#13283f,#1f4e79)}
+.exemple-preview small{display:block;opacity:.82;margin-bottom:8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.exemple-preview strong{display:block;font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:26px;line-height:1.1}
+.exemple-card .body{padding:18px 18px 20px;display:grid;gap:12px}
+.exemple-card p{color:var(--muted)}
+.exemple-note{margin-top:18px;color:var(--muted);font-size:15px}
+
 .contact{padding:84px 0;background:var(--navy);color:#fff}
 .contact h2,.contact .lead,.contact a{color:#fff}
 .contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:start}
@@ -130,11 +161,19 @@ section[id],.anchor-target{scroll-margin-top:92px}
 .form .opt{font-weight:400;color:var(--muted)}
 .form .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .form small{grid-column:1/-1;color:var(--muted);font-size:13.5px}
+.next-steps{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.next-steps p{margin:0 0 10px;font-weight:700;color:var(--navy)}
+.next-steps ol{margin:0;padding:0 0 0 18px;display:grid;gap:6px;color:var(--ink)}
+.next-steps li{padding:0}
 .ok:empty{display:none}
 .ok:not(:empty){margin-top:12px;background:var(--paper);border-radius:var(--r);padding:14px 16px;font-weight:600}
 .ok a{color:var(--navy)}
 .contact :focus-visible{outline-color:#fff}
 .form :focus-visible,.ok:focus-visible{outline-color:var(--navy)}
+
+.moved-page{padding:48px 0 80px}
+.moved-page h1{margin-bottom:12px}
+.moved-page p{margin:0 0 16px;max-width:40rem}
 
 .site-footer{padding:28px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 .site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
@@ -148,7 +187,8 @@ section[id],.anchor-target{scroll-margin-top:92px}
 .dock{display:none}
 
 @media(max-width:980px){
-  .approche-grid,.contact-grid,.step-list,.step-offer ul{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.approche-grid,.contact-grid,.step-list,.step-offer ul,.exemple-grid{grid-template-columns:minmax(0,1fr)}
+  .phone-screen{min-height:390px}
   .site-header nav>a:not(.btn):not(.header-phone),.header-cta{display:none}
   .header-phone{font-size:14.5px}
   .step-offer{padding:28px 22px}
@@ -157,15 +197,17 @@ section[id],.anchor-target{scroll-margin-top:92px}
   .wrap{width:min(var(--wrap),calc(100% - 32px))}
   .site-header .bar{min-height:64px}
   .brand svg{width:128.6px;height:32px}
-  .hero{padding:36px 0 44px}
+  .hero{padding:28px 0 36px}
   .hero h1{max-width:none;font-size:38px}
   .hero .lead{font-size:17px}
   .hero-actions .btn{width:100%}
-  .approche,.steps,.pricing,.contact{padding:56px 0}
+  .phone{width:min(250px,72vw)}
+  .approche,.steps,.pricing,.exemples,.contact{padding:56px 0}
+  .contact{padding-bottom:120px}
   .form fieldset{grid-template-columns:minmax(0,1fr)}
   .form-card{padding:18px}
-  .dock{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:28;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
-  .dock .btn{min-height:48px;width:100%}
+  .dock{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:28;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .dock .btn{min-height:48px;width:100%;padding:0 10px;font-size:15px;text-align:center}
   .site-footer{padding-bottom:108px}
 }
 @media(max-width:420px){
