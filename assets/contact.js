@@ -10,6 +10,7 @@ let mode = 'project';
 let sending = false;
 let requestId;
 let delivered = false;
+const RELAY_EMAIL = 'non-renseigne@mjwebpro.fr';
 
 function newRequestId() {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
@@ -20,24 +21,38 @@ function newRequestId() {
   return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
 }
 
+function digits(value) {
+  return value.replace(/\D/g, '');
+}
+
+function phoneOk(value) {
+  const n = digits(value);
+  return n.length === 10 || (n.length === 11 && n.startsWith('33')) || (n.length === 12 && n.startsWith('033'));
+}
+
 function data() {
-  const radar = mode === 'project' && fields.offer.value === 'radar';
   const message = fields.message.value.trim();
+  const phone = fields.phone ? fields.phone.value.trim() : '';
+  const email = fields.email.value.trim();
   return {
     kind: mode,
-    offer: mode === 'project' && !radar ? fields.offer.value : '',
-    name: fields.name.value.trim(), email: fields.email.value.trim(),
-    company: fields.company.value.trim(), message: radar && message ? 'Offre : Radar Chantiers Bretagne\n' + message : message,
+    offer: mode === 'project' ? fields.offer.value : '',
+    name: fields.name.value.trim(),
+    email: email || RELAY_EMAIL,
+    company: fields.company.value.trim(),
+    message: (phone ? 'Téléphone : ' + phone + '\n' : '') +
+      (email ? '' : 'E-mail : non renseigné\n') +
+      message,
     url: mode === 'audit' ? fields.url.value.trim() : '',
     website: fields.website.value, requestId
   };
 }
 function draft(payload) {
-  const subject = mode === 'audit' ? 'Demande de diagnostic de site' : 'Demande de projet : ' + (fields.offer.value === 'radar' ? 'Radar Chantiers Bretagne' : payload.offer || 'À préciser');
+  const subject = mode === 'audit' ? 'Demande de diagnostic de site' : 'Demande de projet : ' + (payload.offer || 'À préciser');
   const body = [subject, payload.url, payload.message, '', payload.name, payload.company, payload.email].filter(Boolean).join('\n');
   return 'mailto:contact@mjwebpro.fr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
-const offers = {'radar':'radar','acquisition':'Acquisition & conversion','securite':'Sécurité','presence':'Présence & visibilité','ia':'IA & automatisations'};
+const offers = {'acquisition':'Acquisition & conversion','securite':'Sécurité','presence':'Présence & visibilité','ia':'IA & automatisations'};
 const selected = new URLSearchParams(location.search).get('offre');
 fields.offer.value = Object.hasOwn(offers, selected) ? offers[selected] : '';
 fields.url.disabled = true;
@@ -56,8 +71,12 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   if (sending || delivered) return;
   const payload = data();
+  const phone = fields.phone ? fields.phone.value.trim() : '';
+  const email = fields.email.value.trim();
   fields.name.setCustomValidity(payload.name ? '' : 'Indiquez votre nom.');
-  fields.message.setCustomValidity(mode === 'project' && !payload.message ? 'Décrivez votre besoin.' : '');
+  if (fields.phone) fields.phone.setCustomValidity(phoneOk(phone) ? '' : 'Indiquez un numéro de téléphone.');
+  fields.email.setCustomValidity(!email || fields.email.checkValidity() ? '' : 'Indiquez un e-mail valide, ou laissez le champ vide.');
+  fields.message.setCustomValidity(mode === 'project' && !fields.message.value.trim() ? 'Décrivez votre besoin.' : '');
   if (mode === 'audit') {
     let valid = false;
     try {const address = new URL(payload.url);valid = ['http:', 'https:'].includes(address.protocol) && !!address.hostname && !address.username && !address.password;} catch {}
@@ -82,7 +101,9 @@ form.addEventListener('submit', async event => {
     if (!response.ok || (await response.json()).ok !== true) throw new Error('send');
     delivered = true;
     submit.textContent = 'Demande envoyée';
-    status.textContent = 'Votre demande a été transmise à MJ Web Pro. Je vous répondrai à l’adresse indiquée.';
+    status.textContent = email
+      ? 'Votre demande a été transmise à MJ Web Pro. Je vous répondrai à l’adresse indiquée.'
+      : 'Votre demande a été transmise à MJ Web Pro. Je vous rappelle au numéro indiqué.';
   } catch (error) {
     status.textContent = error.message === 'rate'
       ? 'Trop de demandes rapprochées. Réessayez plus tard ou utilisez le lien e-mail ci-dessous.'
