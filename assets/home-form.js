@@ -101,6 +101,7 @@ for (const container of requests) {
         request.querySelector('[role="status"]').textContent = thanks;
       }
       status.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent('mj:form-success', { detail: { form: 'home-maquette-form' } }));
     } catch {
       const link = document.createElement('a');
       link.href = 'tel:+33632086837';

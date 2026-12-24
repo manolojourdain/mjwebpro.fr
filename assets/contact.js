@@ -104,6 +104,7 @@ form.addEventListener('submit', async event => {
     status.textContent = email
       ? 'Votre demande a été transmise à MJ Web Pro. Je vous répondrai à l’adresse indiquée.'
       : 'Votre demande a été transmise à MJ Web Pro. Je vous rappelle au numéro indiqué.';
+    document.dispatchEvent(new CustomEvent('mj:form-success', { detail: { form: 'projet' } }));
   } catch (error) {
     status.textContent = error.message === 'rate'
       ? 'Trop de demandes rapprochées. Réessayez plus tard ou utilisez le lien e-mail ci-dessous.'

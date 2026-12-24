@@ -19,6 +19,8 @@
 .creation-page-v6 #creation .price-block strong{font-size:46px;line-height:1.1}
 .creation-page-v6 #creation .price-block span{font-size:15px}
 .creation-page-v6 #creation .offer-promise{font-size:17.5px;line-height:1.55}
+.creation-page-v6 .maquette-first{margin:0 0 18px;padding:14px 16px;border-left:4px solid var(--brand);background:var(--soft);border-radius:0 10px 10px 0;font-size:17px;line-height:1.5;color:var(--ink)}
+.creation-page-v6 .maquette-first strong{display:block;color:var(--brand);margin-bottom:4px}
 .creation-page-v6 #creation .price-footnote{font-size:13.5px;margin:12px 0}
 .creation-page-v6 #creation .case-study{max-width:840px;margin:36px 0 0;padding-top:36px;border-top:1px solid var(--line)}
 .creation-page-v6 #creation .case-study h2{max-width:none;font-size:clamp(28px,3.2vw,40px)!important;margin:0 0 20px}
