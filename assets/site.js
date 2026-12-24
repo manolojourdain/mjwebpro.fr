@@ -1,32 +1,23 @@
-/* Portrait fondateur : affiche assets/img/manolo.jpg s’il est présent. */
+/* Dock mobile : visible seulement une fois le CTA du hero hors écran. */
 (function(){
-  var frame = document.querySelector('[data-portrait]');
-  if (!frame) return;
-  var src = frame.getAttribute('data-portrait');
-  var img = frame.querySelector('img');
-  if (!src || !img) return;
-  function showPhoto() {
-    if (img.naturalWidth > 0) {
-      frame.classList.add('has-photo');
-      img.hidden = false;
+  var dock = document.querySelector('.dock');
+  var heroCta = document.querySelector('.hero-actions');
+  if (!dock || !heroCta || !('IntersectionObserver' in window)) return;
+  var mq = matchMedia('(max-width:980px)');
+  var observer = new IntersectionObserver(function(entries){
+    var visible = mq.matches && !entries[0].isIntersecting;
+    dock.classList.toggle('is-visible', visible);
+  }, {threshold: 0});
+  function sync(){
+    if (!mq.matches) {
+      dock.classList.remove('is-visible');
+      observer.disconnect();
+      return;
     }
+    observer.observe(heroCta);
   }
-  function hidePhoto() {
-    img.removeAttribute('src');
-    img.hidden = true;
-    frame.classList.remove('has-photo');
-    frame.classList.add('no-photo');
-  }
-  img.addEventListener('load', showPhoto);
-  img.addEventListener('error', hidePhoto);
-  if (img.getAttribute('src')) {
-    if (img.complete) {
-      if (img.naturalWidth > 0) showPhoto();
-      else hidePhoto();
-    }
-    return;
-  }
-  frame.classList.add('no-photo');
+  mq.addEventListener('change', sync);
+  sync();
 })();
 
 /* Menu Contacter, sans dépendance. */
