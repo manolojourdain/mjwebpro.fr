@@ -1,3 +1,34 @@
+/* Portrait fondateur : affiche assets/img/manolo.jpg s’il est présent. */
+(function(){
+  var frame = document.querySelector('[data-portrait]');
+  if (!frame) return;
+  var src = frame.getAttribute('data-portrait');
+  var img = frame.querySelector('img');
+  if (!src || !img) return;
+  function showPhoto() {
+    if (img.naturalWidth > 0) {
+      frame.classList.add('has-photo');
+      img.hidden = false;
+    }
+  }
+  function hidePhoto() {
+    img.removeAttribute('src');
+    img.hidden = true;
+    frame.classList.remove('has-photo');
+    frame.classList.add('no-photo');
+  }
+  img.addEventListener('load', showPhoto);
+  img.addEventListener('error', hidePhoto);
+  if (img.getAttribute('src')) {
+    if (img.complete) {
+      if (img.naturalWidth > 0) showPhoto();
+      else hidePhoto();
+    }
+    return;
+  }
+  frame.classList.add('no-photo');
+})();
+
 /* Menu Contacter, sans dépendance. */
 (function(){
 var btn=document.getElementById('cbtn');
