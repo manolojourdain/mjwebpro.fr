@@ -309,7 +309,7 @@ dialog{color:var(--ink2);background:var(--card);border:1px solid var(--line);bor
 }
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/bricolage-grotesque-500-800.woff2) format("woff2")}
 @font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/public-sans-400-700.woff2) format("woff2")}
-:root{--ink:#14202E;--ink2:#46566B;--line:#D3DBE6;--field:#7C8DA6;--brand:#14305A;--brand-d:#0D2142;--on-brand:#D6E0EE;--soft:#EDF1F6;--soft2:#E3E9F1;--sig:#A8420F;--r:10px;--rc:12px;--rw:28px;--wrap:1180px;--sh:0 12px 28px rgba(13,33,66,.28)}
+:root{--ink:#14202E;--ink2:#46566B;--line:#D3DBE6;--field:#7C8DA6;--brand:#14305A;--brand-d:#0D2142;--on-brand:#D6E0EE;--soft:#DCE7F3;--soft2:#DCE7F3;--sig:#A8420F;--r:10px;--rc:12px;--rw:28px;--wrap:1180px;--sh:0 12px 28px rgba(13,33,66,.28)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
