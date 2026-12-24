@@ -2,11 +2,13 @@
 (function(){
   var dock = document.querySelector('.dock');
   var heroCta = document.querySelector('.hero-actions');
+  var contact = document.querySelector('#contact,.site-footer');
+  var heroVisible = true, contactVisible = false;
   if (!dock || !heroCta || !('IntersectionObserver' in window)) return;
   var mq = matchMedia('(max-width:980px)');
   var observer = new IntersectionObserver(function(entries){
-    var visible = mq.matches && !entries[0].isIntersecting;
-    dock.classList.toggle('is-visible', visible);
+    if(entries[0].target===heroCta) heroVisible=entries[0].isIntersecting; else contactVisible=entries[0].isIntersecting;
+    dock.classList.toggle('is-visible', mq.matches && !heroVisible && !contactVisible);
   }, {threshold: 0});
   function sync(){
     if (!mq.matches) {
@@ -14,7 +16,7 @@
       observer.disconnect();
       return;
     }
-    observer.observe(heroCta);
+    observer.observe(heroCta); if(contact) observer.observe(contact);
   }
   mq.addEventListener('change', sync);
   sync();
@@ -41,9 +43,7 @@ if(btn&&menu){
       e.preventDefault();open(true,true,e.key==='ArrowUp');
     }else if(e.key==='Escape'&&!menu.hidden){
       e.preventDefault();open(false);
-    }else if(e.key==='Tab'&&!e.shiftKey&&!menu.hidden){
-      e.preventDefault();items[0].focus();
-    }
+    }else if(e.key==='Tab'&&!menu.hidden){open(false);}
   });
   menu.addEventListener('keydown',function(e){
     var i=items.indexOf(document.activeElement);
@@ -52,7 +52,7 @@ if(btn&&menu){
     else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus()}
     else if(e.key==='Home'){e.preventDefault();items[0].focus()}
     else if(e.key==='End'){e.preventDefault();items[items.length-1].focus()}
-    else if(e.key==='Tab'){open(false);btn.focus()}
+    else if(e.key==='Tab'){open(false);}
   });
   document.addEventListener('click',function(e){
     if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)open(false);
