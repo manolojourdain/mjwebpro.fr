@@ -218,6 +218,8 @@ section[id],.anchor-target{scroll-margin-top:92px}
 .site-footer .id span{min-width:0}
 .footer-brand svg{display:block;width:96.45px;height:24px}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.site-footer .footer-mesh{width:100%;display:flex;flex-wrap:wrap;gap:6px 16px}
+.site-footer .footer-block{width:100%;display:grid;gap:8px}
 .site-footer a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .site-footer a:hover{color:var(--navy);text-decoration:underline}
 

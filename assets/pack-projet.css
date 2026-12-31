@@ -717,3 +717,6 @@ main a:not(.btn):not(.pill):hover,footer.site a:hover{ text-decoration-thickness
 }
 
 .top{position:sticky;top:0;background:#fff;z-index:40}
+footer.site .wrap{display:flex;flex-direction:column;gap:10px}
+footer.site .footer-mesh{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer.site .footer-mesh a{min-height:44px;display:inline-flex;align-items:center}
