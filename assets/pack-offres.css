@@ -778,3 +778,14 @@ main a:not(.btn):not(.pill):hover,footer.site a:hover{ text-decoration-thickness
 }
 
 .top{position:sticky;top:0;background:#fff;z-index:40}
+
+footer.site .wrap{display:flex;flex-direction:column;gap:10px}
+footer.site .footer-mesh{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer.site .footer-mesh a{min-height:44px;display:inline-flex;align-items:center}
+
+.offres-page-v6 .mesh-block{width:min(100%,var(--wrap));margin:0 auto;padding:12px 28px 36px}
+.offres-page-v6 .mesh-block h2{margin:0 0 12px;font-size:clamp(24px,3vw,34px)}
+.offres-page-v6 .mesh-block p{color:var(--ink2);margin:0 0 12px}
+.offres-page-v6 .mesh-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.offres-page-v6 .mesh-list a,.offres-page-v6 .mesh-list span{display:inline-flex;align-items:center;min-height:44px}
+.offres-page-v6 .offer-phone{margin:12px 0}
